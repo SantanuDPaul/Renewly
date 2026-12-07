@@ -1,0 +1,63 @@
+
+    <!-- Budget modal -->
+    <dialog id="budget-modal" aria-labelledby="budget-modal-title"
+        class="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md
+        rounded-card border border-slate-200 bg-surface p-6 text-slate-900
+        shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm
+        dark:border-slate-700 dark:text-white">
+
+        <div class="mb-6 flex items-center justify-between gap-3">
+            <div>
+                <h2 id="budget-modal-title" class="mb-1 text-xl font-semibold">
+                    {% if budget_summary %}
+                        Edit monthly budget
+                    {% else %}
+                        Set monthly budget
+                    {% endif %}
+                </h2>
+                <p class="mb-0 text-sm text-slate-500 dark:text-slate-400">
+                    Manage your monthly subscription limit.
+                </p>
+            </div>
+            <button type="button" aria-label="Close modal"
+                onclick="document.getElementById('budget-modal').close()"
+                class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i data-lucide="x" class="h-5 w-5"></i>
+            </button>
+        </div>
+
+        <form method="POST" action="{% url 'monthly_budget' %}" class="space-y-5">
+            {% csrf_token %}
+            <div>
+                <label for="budget-amount" class="mb-2 block text-sm font-medium">
+                    Monthly budget amount
+                </label>
+                <input type="number" id="budget-amount" name="amount"
+                    min="0.01" max="99999999.99" step="0.01" required
+                    placeholder="Enter amount"
+                    value="{% if budget_summary %}{{ budget_summary.amount|floatformat:'2u' }}{% endif %}"
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50
+                    px-4 py-3 text-sm outline-none focus:border-brand-500
+                    dark:border-slate-700 dark:bg-slate-800">
+            </div>
+            <div>
+                <label for="budget-currency" class="mb-2 block text-sm font-medium">Currency</label>
+                <select id="budget-currency" name="currency" required
+                    class="w-full rounded-xl border border-slate-200 bg-slate-50
+                    px-4 py-3 text-sm outline-none focus:border-brand-500
+                    dark:border-slate-700 dark:bg-slate-800">
+                    <option value="INR" {% if not budget_summary or budget_summary.currency == "INR" %}selected{% endif %}>INR — Indian Rupee</option>
+                    <option value="USD" {% if budget_summary.currency == "USD" %}selected{% endif %}>USD — US Dollar</option>
+                    <option value="EUR" {% if budget_summary.currency == "EUR" %}selected{% endif %}>EUR — Euro</option>
+                    <option value="GBP" {% if budget_summary.currency == "GBP" %}selected{% endif %}>GBP — British Pound</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-3 pt-3">
+                <button type="button" onclick="document.getElementById('budget-modal').close()"
+                    class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium
+                    hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">Cancel</button>
+                <button type="submit" class="rounded-xl bg-brand-600 px-5 py-2 text-sm
+                    font-semibold text-white hover:bg-brand-700">Save budget</button>
+            </div>
+        </form>
+    </dialog>

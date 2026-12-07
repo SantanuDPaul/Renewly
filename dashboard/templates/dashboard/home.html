@@ -1,141 +1,40 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 
-<h1 class="mb-2">Dashboard</h1>
+<div class="space-y-8">
 
-<p class="text-muted mb-4">
-    Manage your subscriptions and keep track of upcoming renewals.
-</p>
-<div class="row g-4">
-    <div class="col-md-6">
-        <div class="card shadow border-0 h-100">
-            <div class="card-body p-4">
+   {% include "dashboard/components/welcome.html" %}
 
-                <h5 class="card-title">
-                    <i class="bi bi-collection text-primary"></i>
-                    Total Subscriptions
-                </h5>
-                <h2 class="display-5 fw-bold text-center">
-                    {{ total_subscriptions }}
-                </h2>
+   {% include "dashboard/components/summary_cards.html" %}
 
-            </div>
-        </div>
+    <!-- Analytics section -->
+    <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+
+        {% include "dashboard/components/category_breakdown.html" %}
+
+        {% include "dashboard/components/spending_forecast.html" %}
+
     </div>
-    <div class="col-md-6">
-        <div class="card shadow border-0 h-100">
-            <div class="card-body p-4">
 
-                <h5 class="card-title">
-                    <i class="bi bi-cash-stack text-success"></i>
-                    Monthly Spending
-                </h5>
-                <h2 class="display-5 fw-bold text-center">
+    {{ category_totals|json_script:"category-data" }}
+    {{ currency_totals|json_script:"forecast-data" }}
 
-                    ₹{{ monthly_spending }}
-                </h2>
 
-            </div>
-        </div>
-    </div>
+    {% include "dashboard/components/monthly_budget.html" %}
+
+    {% include "dashboard/components/budget_modal.html" %} 
+
+    {% include "dashboard/components/upcoming_renewals.html" %}
+
 </div>
-<div class="row g-4 mt-1">
-    <div class="col-md-6">
-        <div class="card shadow border-0 h-100">
-            <div class="card-body p-4">
 
-                <h5 class="card-title">
-                    <i class="bi bi-wallet2 text-warning"></i>
-                    Yearly Spending
-                </h5>
+{% endblock %}
+{% block extra_js %}
 
-                <h2 class="display-5 fw-bold text-center">
-                    ₹{{ yearly_spending }}
-                </h2>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
 
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card shadow border-0 h-100">
-            <div class="card-body p-4">
-
-                <h5 class="card-title">
-                    <i class="bi bi-calendar-event text-danger"></i>
-                    Renewing Soon
-                </h5>
-
-                <h2 class="display-5 fw-bold text-center">
-                    {{ renewing_soon }}
-                </h2>
-
-            </div>
-        </div>
-    </div>
-</div>
-<div class="card mt-4 shadow-sm">
-    <div class="card-header">
-        <h5 class="mb-0">Upcoming Renewals</h5>
-    </div>
-
-    <div class="card-body p-4">
-
-        {% if upcoming_renewals %}
-
-        <div class="table-responsive">
-            <table class="table table-hover">
-
-                <thead>
-                    <tr>
-                        <th>Service</th>
-                        <th>Renewal Date</th>
-                        <th>Price</th>
-                        <th>Days Left</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {% for subscription in upcoming_renewals %}
-
-                    <tr>
-                        <td>{{ subscription.service_name }}</td>
-                        <td>{{ subscription.renewal_date|date:"d M Y" }}</td>
-                        <td>{{ subscription.currency }} {{ subscription.price }}</td>
-                        <td>
-                            {% if subscription.days_left == 0 %}
-                            <span class="badge bg-danger">
-                                Today
-                            </span>
-                            {% elif subscription.days_left == 1 %}
-                            <span class="badge bg-warning text-dark">
-                                Tomorrow
-                            </span>
-                            {% else %}
-                            <span class="badge bg-success">
-                                {{ subscription.days_left }} days
-                            </span>
-                            {% endif %}
-                        </td>
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-        </div>
-
-        {% else %}
-
-        <p class="text-muted mb-0">
-            No subscriptions renewing in the next 7 days.
-        </p>
-
-        {% endif %}
-
-    </div>
-</div>
+<script src="{% static 'js/dashboard.js' %}"></script>
 
 {% endblock %}

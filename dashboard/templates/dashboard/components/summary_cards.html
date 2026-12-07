@@ -1,0 +1,156 @@
+    <!-- Summary cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+        <!-- Monthly spending -->
+        <div class="rounded-card border border-brand-100
+            bg-brand-50 p-5 dark:border-brand-500/20
+            dark:bg-brand-500/10">
+
+            <div class="mb-5 flex h-11 w-11 items-center
+                justify-center rounded-xl bg-brand-100
+                text-brand-600 dark:bg-brand-500/20
+                dark:text-brand-400">
+
+                <i data-lucide="wallet" class="h-5 w-5"></i>
+
+            </div>
+
+            <p class="mb-2 text-sm font-medium
+                text-slate-600 dark:text-slate-400">
+                Monthly spending
+            </p>
+
+            {% for currency, totals in currency_totals.items %}
+
+            <div class="mb-1 text-2xl font-bold tracking-tight
+                text-slate-900 dark:text-white">
+
+                {{ currency }} {{ totals.monthly|floatformat:2 }}
+
+            </div>
+
+            {% empty %}
+
+            <div class="text-2xl font-bold text-slate-900
+                dark:text-white">
+                0.00
+            </div>
+
+            {% endfor %}
+
+            <p class="mb-0 mt-3 text-xs text-slate-500
+                dark:text-slate-400">
+                Estimated monthly cost
+            </p>
+
+        </div>
+
+        <!-- Active subscriptions -->
+        <div class="rounded-card border border-slate-200
+            bg-surface p-5 dark:border-slate-800">
+
+            <div class="mb-5 flex h-11 w-11 items-center
+                justify-center rounded-xl bg-blue-50
+                text-blue-600 dark:bg-blue-500/10
+                dark:text-blue-400">
+
+                <i data-lucide="layers" class="h-5 w-5"></i>
+
+            </div>
+
+            <p class="mb-2 text-sm font-medium
+                text-slate-600 dark:text-slate-400">
+                Active subscriptions
+            </p>
+
+            <div class="text-3xl font-bold tracking-tight
+                text-slate-900 dark:text-white">
+
+                {{ total_subscriptions }}
+
+            </div>
+
+            <p class="mb-0 mt-3 text-xs text-slate-500
+                dark:text-slate-400">
+                Currently active services
+            </p>
+
+        </div>
+
+        <!-- Yearly spending -->
+        <div class="rounded-card border border-slate-200
+            bg-surface p-5 dark:border-slate-800">
+
+            <div class="mb-5 flex h-11 w-11 items-center
+                justify-center rounded-xl bg-emerald-50
+                text-emerald-600 dark:bg-emerald-500/10
+                dark:text-emerald-400">
+
+                <i data-lucide="chart-no-axes-combined" class="h-5 w-5"></i>
+
+            </div>
+
+            <p class="mb-2 text-sm font-medium
+                text-slate-600 dark:text-slate-400">
+                Yearly spending
+            </p>
+
+            {% for currency, totals in currency_totals.items %}
+
+            <div class="mb-1 text-2xl font-bold tracking-tight
+                text-slate-900 dark:text-white">
+
+                {{ currency }} {{ totals.yearly|floatformat:2 }}
+
+            </div>
+
+            {% empty %}
+
+            <div class="text-2xl font-bold text-slate-900
+                dark:text-white">
+                0.00
+            </div>
+
+            {% endfor %}
+
+            <p class="mb-0 mt-3 text-xs text-slate-500
+                dark:text-slate-400">
+                Estimated annual cost
+            </p>
+
+        </div>
+
+        <!-- Renewing soon -->
+        <div class="rounded-card border border-orange-100
+            bg-orange-50 p-5 dark:border-orange-500/20
+            dark:bg-orange-500/10">
+
+            <div class="mb-5 flex h-11 w-11 items-center
+                justify-center rounded-xl bg-orange-100
+                text-orange-600 dark:bg-orange-500/20
+                dark:text-orange-400">
+
+                <i data-lucide="calendar-clock" class="h-5 w-5"></i>
+
+            </div>
+
+            <p class="mb-2 text-sm font-medium
+                text-slate-600 dark:text-slate-400">
+                Renewing soon
+            </p>
+
+            <div class="text-3xl font-bold tracking-tight
+                text-slate-900 dark:text-white">
+
+                {{ renewing_soon }}
+
+            </div>
+
+            <p class="mb-0 mt-3 text-xs text-slate-500
+                dark:text-slate-400">
+                Within the next 7 days
+            </p>
+
+        </div>
+
+    </div>

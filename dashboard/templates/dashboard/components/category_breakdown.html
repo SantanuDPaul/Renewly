@@ -1,0 +1,54 @@
+<!-- Category breakdown -->
+        <section class="min-w-0 rounded-card border border-slate-200
+            bg-surface p-5 dark:border-slate-800">
+
+            <div class="mb-5 flex flex-wrap items-center
+            justify-between gap-3">
+
+                <div>
+                    <h2 class="mb-1 text-lg font-semibold
+                    text-slate-900 dark:text-white">
+                        Category breakdown
+                    </h2>
+
+                    <p class="mb-0 text-sm text-slate-500
+                    dark:text-slate-400">
+                        Estimated monthly spending by category
+                    </p>
+                </div>
+
+                <select id="category-currency" aria-label="Category spending currency" class="rounded-lg border border-slate-200
+                bg-transparent px-3 py-2 text-sm
+                dark:border-slate-700 dark:bg-slate-900">
+
+                    {% for currency in category_totals %}
+                    <option value="{{ currency }}">
+                        {{ currency }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            {% if category_totals %}
+
+            <div class="relative h-72">
+                <canvas id="categoryChart" role="img" aria-label="Monthly spending by category">
+                </canvas>
+            </div>
+
+            {% else %}
+
+            <div class="flex h-72 flex-col items-center
+            justify-center text-slate-500 dark:text-slate-400">
+
+                <i data-lucide="chart-pie" class="mb-3 h-10 w-10"></i>
+
+                <p class="text-sm">No spending data available.</p>
+
+            </div>
+
+            {% endif %}
+
+        </section>

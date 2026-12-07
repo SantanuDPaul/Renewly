@@ -1,0 +1,159 @@
+<!-- Upcoming renewals -->
+    <section class="rounded-card border border-slate-200
+        bg-surface p-5 sm:p-6 dark:border-slate-800">
+
+        <div class="mb-6 flex flex-wrap items-center
+            justify-between gap-3">
+
+            <div>
+                <h2 class="mb-1 text-lg font-semibold
+                    text-slate-900 dark:text-white">
+                    Upcoming renewals
+                </h2>
+
+                <p class="mb-0 text-sm text-slate-500
+                    dark:text-slate-400">
+                    Keep track of your upcoming payments.
+                </p>
+            </div>
+
+            <a href="{% url 'subscription_list' %}" class="flex items-center gap-2 text-sm
+                font-medium text-brand-600 no-underline
+                hover:text-brand-700 dark:text-brand-400">
+
+                View subscriptions
+
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+
+            </a>
+
+        </div>
+
+        {% if upcoming_renewals %}
+
+        <div class="divide-y divide-slate-100
+            dark:divide-slate-800">
+
+            {% for subscription in upcoming_renewals %}
+
+            <div class="flex flex-wrap items-center
+                justify-between gap-4 py-4">
+
+                <!-- Service information -->
+                <div class="flex min-w-0 flex-1 items-center gap-3">
+
+                    <div class="flex h-12 w-12 shrink-0
+                        items-center justify-center rounded-xl
+                        bg-brand-50 text-lg font-bold
+                        text-brand-600 dark:bg-brand-500/10
+                        dark:text-brand-400">
+
+                        {{ subscription.service_name|first|upper }}
+
+                    </div>
+
+                    <div class="min-w-0">
+
+                        <p class="mb-1 truncate text-sm font-semibold
+                            text-slate-900 dark:text-white">
+
+                            {{ subscription.service_name }}
+
+                        </p>
+
+                        <p class="mb-0 text-xs text-slate-500
+                            dark:text-slate-400">
+
+                            {{ subscription.renewal_date|date:"d M Y" }}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Price -->
+                <div class="text-sm font-semibold
+                    text-slate-900 dark:text-white">
+
+                    {{ subscription.currency }}
+                    {{ subscription.price|floatformat:2 }}
+
+                </div>
+
+                <!-- Renewal countdown -->
+                <div class="min-w-24 text-right">
+
+                    {% if subscription.days_left == 0 %}
+
+                    <span class="inline-flex rounded-full
+                        bg-red-50 px-3 py-1 text-xs font-medium
+                        text-red-600 dark:bg-red-500/10
+                        dark:text-red-400">
+
+                        Today
+
+                    </span>
+
+                    {% elif subscription.days_left == 1 %}
+
+                    <span class="inline-flex rounded-full
+                        bg-orange-50 px-3 py-1 text-xs font-medium
+                        text-orange-600 dark:bg-orange-500/10
+                        dark:text-orange-400">
+
+                        Tomorrow
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="inline-flex rounded-full
+                        bg-emerald-50 px-3 py-1 text-xs font-medium
+                        text-emerald-600 dark:bg-emerald-500/10
+                        dark:text-emerald-400">
+
+                        {{ subscription.days_left }} days left
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty state -->
+        <div class="flex flex-col items-center justify-center
+            rounded-xl border border-dashed border-slate-200
+            px-4 py-12 text-center dark:border-slate-700">
+
+            <div class="mb-4 flex h-14 w-14 items-center
+                justify-center rounded-2xl bg-brand-50
+                text-brand-500 dark:bg-brand-500/10">
+
+                <i data-lucide="calendar-check" class="h-7 w-7"></i>
+
+            </div>
+
+            <h3 class="mb-2 text-base font-semibold
+                text-slate-900 dark:text-white">
+                You're all caught up!
+            </h3>
+
+            <p class="mb-0 text-sm text-slate-500
+                dark:text-slate-400">
+                No subscriptions are renewing in the next 7 days.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>

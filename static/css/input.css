@@ -1,0 +1,120 @@
+@layer bootstrap, theme, base, components, utilities;
+
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css") layer(bootstrap);
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-brand-50: #f5f3ff;
+    --color-brand-100: #ede9fe;
+    --color-brand-400: #a78bfa;
+    --color-brand-500: #8b5cf6;
+    --color-brand-600: #7c3aed;
+    --color-brand-700: #6d28d9;
+
+    --font-sans: "Inter", sans-serif;
+
+    --radius-card: 1.25rem;
+}
+
+@theme inline {
+    --color-surface: var(--renewly-surface);
+}
+
+:root {
+    --renewly-surface: #ffffff;
+}
+
+.dark {
+    --renewly-surface: #0f172a;
+}
+
+.sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-3
+    text-sm font-medium text-slate-600 no-underline
+    transition-colors hover:bg-slate-100
+    hover:text-slate-900 dark:text-slate-400
+    dark:hover:bg-slate-800 dark:hover:text-white;
+}
+
+.sidebar-link svg {
+    @apply h-5 w-5 shrink-0;
+}
+
+.sidebar-link.sidebar-active {
+    @apply bg-brand-100 text-brand-700
+    dark:bg-brand-500/15 dark:text-brand-400;
+}
+
+.theme-toggle {
+    @apply relative flex h-11 w-11 shrink-0
+    items-center justify-center overflow-hidden
+    rounded-xl border border-slate-200
+    bg-slate-100 cursor-pointer
+    hover:bg-slate-200
+    dark:border-slate-700 dark:bg-slate-800
+    dark:hover:bg-slate-700;
+}
+
+.theme-toggle svg {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+
+    transition:
+        transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 350ms ease;
+}
+
+.theme-sun {
+    color: #d97706;
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.theme-moon {
+    color: #a78bfa;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.2);
+}
+
+.dark .theme-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.2);
+}
+
+.dark .theme-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+body,
+header,
+#sidebar,
+.bg-surface,
+.theme-toggle {
+    transition-property:
+        background-color, color, border-color;
+    transition-duration: 450ms;
+    transition-timing-function: ease;
+}
+
+#sidebar {
+    transition-property:
+        transform, background-color, color, border-color;
+    transition-duration: 300ms, 450ms, 450ms, 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    header,
+    #sidebar,
+    .bg-surface,
+    .theme-toggle,
+    .theme-toggle svg {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,68 @@
+<!-- Spending forecast -->
+        <section class="min-w-0 rounded-card border border-slate-200
+                    bg-surface p-5 dark:border-slate-800">
+
+            <div class="mb-5 flex flex-wrap items-center
+                        justify-between gap-3">
+
+                <div>
+                    <h2 class="mb-1 text-lg font-semibold
+                                text-slate-900 dark:text-white">
+                        Spending forecast
+                    </h2>
+
+                    <p class="mb-0 text-sm text-slate-500
+                                dark:text-slate-400">
+                        Estimated cumulative subscription costs
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+
+                    <select id="forecast-currency" aria-label="Forecast currency" class="rounded-lg border border-slate-200
+                            bg-transparent px-3 py-2 text-sm
+                            dark:border-slate-700 dark:bg-slate-900">
+
+                        {% for currency in currency_totals %}
+                        <option value="{{ currency }}">
+                            {{ currency }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                    <select id="forecast-period" aria-label="Forecast period" class="rounded-lg border border-slate-200
+                            bg-transparent px-3 py-2 text-sm
+                            dark:border-slate-700 dark:bg-slate-900">
+
+                        <option value="3">3 months</option>
+                        <option value="6" selected>6 months</option>
+                        <option value="12">12 months</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            {% if currency_totals %}
+
+            <div class="relative h-72">
+                <canvas id="forecastChart" role="img" aria-label="Estimated spending forecast">
+                </canvas>
+            </div>
+
+            {% else %}
+
+            <div class="flex h-72 flex-col items-center
+                        justify-center text-slate-500 dark:text-slate-400">
+
+                <i data-lucide="chart-no-axes-combined" class="mb-3 h-10 w-10"></i>
+
+                <p class="text-sm">No spending data available.</p>
+
+            </div>
+
+            {% endif %}
+
+        </section>

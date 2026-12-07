@@ -1,108 +1,253 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{{ title|default:"Renewly" }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Theme initialization -->
+    <script>
+        const systemTheme = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+        );
+
+        function applyTheme(theme) {
+            const isDark =
+                theme === "dark" ||
+                (theme === "system" && systemTheme.matches);
+
+            document.documentElement.classList.toggle("dark", isDark);
+
+            document.documentElement.setAttribute(
+                "data-bs-theme", isDark ? "dark" : "light"
+            );
+        }
+
+        applyTheme(localStorage.getItem("theme") || "system");
+
+        function setTheme(theme) {
+            localStorage.setItem("theme", theme);
+            applyTheme(theme);
+        }
+
+        systemTheme.addEventListener("change", () => {
+            if ((localStorage.getItem("theme") || "system") === "system") {
+                applyTheme("system");
+            }
+        });
+    </script>
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
 </head>
 
-<body>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900
+    dark:bg-slate-950 dark:text-slate-100">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
-        <div class="container">
+    {% if user.is_authenticated %}
 
-            {% if user.is_authenticated %}
-            <a class="navbar-brand" href="{% url 'dashboard' %}">
+    <!-- Mobile sidebar overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden">
+    </div>
+
+    <!-- Sidebar -->
+    {% include "components/sidebar.html" %}
+
+    {% endif %}
+
+    <!-- Main application -->
+    <div class="min-h-screen {% if user.is_authenticated %}lg:pl-64{% endif %}">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 flex h-18 items-center
+            justify-between gap-3 border-b border-slate-200
+            bg-surface px-4 sm:px-6
+            dark:border-slate-800">
+
+            <!-- Left section -->
+            <div class="flex items-center gap-3">
+
+                {% if user.is_authenticated %}
+
+                <button id="sidebar-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar"
+                    aria-expanded="false" class="rounded-lg border-0 bg-transparent p-2
+                    text-slate-600 hover:bg-slate-100 lg:hidden
+                    dark:text-slate-300 dark:hover:bg-slate-800">
+
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+
+                </button>
+
+                <span class="text-sm font-medium text-slate-500
+                    dark:text-slate-400">
+                    Personal workspace
+                </span>
+
                 {% else %}
-                <a class="navbar-brand" href="{% url 'login' %}">
-                    {% endif %}
-                    <i class="bi bi-wallet2"></i>
+
+                <a href="{% url 'login' %}" class="flex items-center gap-2 text-xl font-bold
+                    text-slate-900 no-underline dark:text-white">
+
+                    <i data-lucide="wallet" class="text-brand-500"></i>
+
                     Renewly
                 </a>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
+                {% endif %}
+
+            </div>
+
+            <!-- Right section -->
+            <div class="flex items-center gap-3">
+
+                <!-- Animated theme toggle -->
+                <button id="theme-toggle" type="button" aria-label="Toggle appearance theme" class="theme-toggle">
+
+                    <i data-lucide="sun" class="theme-sun"></i>
+
+                    <i data-lucide="moon" class="theme-moon"></i>
+
                 </button>
 
-                <div class="collapse navbar-collapse" id="navbarNav">
+                {% if not user.is_authenticated %}
 
-                    <ul class="navbar-nav me-auto">
-                        {% if user.is_authenticated %}
+                <a href="{% url 'login' %}" class="text-sm font-medium text-slate-600
+                    no-underline dark:text-slate-300">
+                    Login
+                </a>
 
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name == 'subscription_list' %}active fw-bold{% endif %}"
-                                href="{% url 'subscription_list' %}">
-                                <i class="bi bi-collection"></i>
-                                My Subscriptions
-                            </a>
-                        </li>
+                <a href="{% url 'register' %}" class="rounded-xl bg-brand-600 px-4 py-2
+                    text-sm font-semibold text-white no-underline
+                    hover:bg-brand-700 hover:text-white">
+                    Register
+                </a>
 
+                {% endif %}
 
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name == 'archive_subscriptions' %}active fw-bold{% endif %}"
-                                href="{% url 'archive_subscriptions' %}">
-                                <i class="bi bi-archive"></i>
-                                Archive
-                            </a>
-                        </li>
+            </div>
 
-                        <li class="nav-item">
-                            <a class="nav-link {% if request.resolver_match.url_name == 'add_subscription' %}active fw-bold{% endif %}"
-                                href="{% url 'add_subscription' %}">
-                                <i class="bi bi-plus-circle"></i>
-                                Add Subscription
-                            </a>
-                        </li>
-                        {% endif %}
-                    </ul>
+        </header>
 
-                    {% if user.is_authenticated %}
+        <!-- Page content -->
+        <main class="mx-auto w-full max-w-400 p-4 sm:p-6 lg:p-8">
 
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button class="btn btn-outline-light" type="submit">
-                            <i class="bi bi-box-arrow-right"></i>
-                            Logout
-                        </button>
-                    </form>
+            <!-- Django messages -->
+            {% if messages %}
+            {% for message in messages %}
 
-                    {% else %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show"
+                role="alert">
 
-                    <a class="btn btn-outline-light me-2" href="{% url 'login' %}">
-                        Login
-                    </a>
+                {{ message }}
 
-                    <a class="btn btn-light" href="{% url 'register' %}">
-                        Register
-                    </a>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                </button>
 
-                    {% endif %}
+            </div>
 
-                </div>
+            {% endfor %}
+            {% endif %}
 
-        </div>
-    </nav>
-    <div class="container mt-4">
-        {% if messages %}
-        {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show mt-3" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert">
-            </button>
-        </div>
-        {% endfor %}
-        {% endif %}
-        {% block content %}
+            {% block content %}
+            {% endblock %}
 
-        {% endblock %}
+        </main>
+
     </div>
 
-
+    <!-- Bootstrap JS (temporary) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Layout functionality -->
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+        // Animated theme toggle
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function updateThemeToggle() {
+            const isDark = document.documentElement.classList.contains("dark");
+
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+            );
+
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+        }
+
+        updateThemeToggle();
+
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.classList.contains("dark");
+
+            setTheme(isDark ? "light" : "dark");
+
+            updateThemeToggle();
+        });
+
+        systemTheme.addEventListener("change", updateThemeToggle);
+        
+        // Mobile sidebar
+        const sidebar = document.getElementById("sidebar");
+        const sidebarToggle = document.getElementById("sidebar-toggle");
+        const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+        if (sidebar && sidebarToggle && sidebarOverlay) {
+
+            function openSidebar() {
+                sidebar.classList.remove("-translate-x-full");
+                sidebarOverlay.classList.remove("hidden");
+                sidebarToggle.setAttribute("aria-expanded", "true");
+            }
+
+            function closeSidebar() {
+                sidebar.classList.add("-translate-x-full");
+                sidebarOverlay.classList.add("hidden");
+                sidebarToggle.setAttribute("aria-expanded", "false");
+            }
+
+            sidebarToggle.addEventListener("click", () => {
+                if (sidebar.classList.contains("-translate-x-full")) {
+                    openSidebar();
+                } else {
+                    closeSidebar();
+                }
+            });
+
+            sidebarOverlay.addEventListener("click", closeSidebar);
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    closeSidebar();
+                }
+            });
+
+            window.matchMedia("(min-width: 1024px)")
+                .addEventListener("change", closeSidebar);
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
 </body>
 
 </html>

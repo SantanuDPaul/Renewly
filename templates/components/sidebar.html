@@ -1,0 +1,112 @@
+<aside id="sidebar"
+    class="fixed inset-y-0 left-0 z-50 flex w-64
+    -translate-x-full flex-col border-r
+    border-slate-200 bg-surface p-4
+    transition-transform duration-300
+    lg:translate-x-0
+    dark:border-slate-800">
+
+    <!-- Brand -->
+    <a href="{% url 'dashboard' %}"
+        class="flex items-center gap-3 px-3 py-4 no-underline">
+
+        <div class="flex h-10 w-10 items-center justify-center
+            rounded-xl bg-brand-500 text-white">
+            <i data-lucide="wallet"></i>
+        </div>
+
+        <span class="text-xl font-bold tracking-tight
+            text-slate-900 dark:text-white">
+            Renewly
+        </span>
+    </a>
+
+    <!-- Navigation -->
+    <div class="mt-8">
+
+        <p class="mb-3 px-3 text-xs font-semibold
+            tracking-widest text-slate-400 uppercase">
+            Workspace
+        </p>
+
+        <nav class="flex flex-col gap-1">
+
+            <a href="{% url 'dashboard' %}"
+                class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}sidebar-active{% endif %}">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="{% url 'subscription_list' %}"
+                class="sidebar-link {% if request.resolver_match.url_name == 'subscription_list' %}sidebar-active{% endif %}">
+                <i data-lucide="layers"></i>
+                Subscriptions
+            </a>
+
+            <a href="{% url 'archive_subscriptions' %}"
+                class="sidebar-link {% if request.resolver_match.url_name == 'archive_subscriptions' %}sidebar-active{% endif %}">
+                <i data-lucide="archive"></i>
+                Archive
+            </a>
+
+        </nav>
+
+        <a href="{% url 'add_subscription' %}"
+            class="mt-6 flex items-center justify-center
+            gap-2 rounded-xl bg-brand-600 px-3 py-3
+            text-sm font-semibold text-white no-underline
+            transition-colors hover:bg-brand-700 hover:text-white">
+
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            Add subscription
+        </a>
+
+    </div>
+
+    <!-- User profile -->
+    <div class="mt-auto border-t border-slate-200
+        pt-4 dark:border-slate-800">
+
+        <div class="flex items-center gap-3 px-2">
+
+            <div class="flex h-10 w-10 shrink-0 items-center
+                justify-center rounded-full bg-brand-100
+                font-semibold text-brand-700
+                dark:bg-brand-700 dark:text-white">
+
+                {{ user.username|first|upper }}
+
+            </div>
+
+            <div class="min-w-0 flex-1">
+                <p class="mb-0 truncate text-sm font-semibold
+                    text-slate-900 dark:text-white">
+                    {{ user.username }}
+                </p>
+
+                <p class="mb-0 text-xs text-slate-500
+                    dark:text-slate-400">
+                    Personal workspace
+                </p>
+            </div>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" title="Logout"
+                    aria-label="Logout"
+                    class="rounded-lg border-0 bg-transparent p-2
+                    text-slate-500 transition-colors
+                    hover:bg-red-50 hover:text-red-500
+                    dark:hover:bg-red-950">
+
+                    <i data-lucide="log-out" class="h-5 w-5"></i>
+
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</aside>

@@ -1,0 +1,195 @@
+<!-- Monthly budget -->
+<section class="rounded-card border border-slate-200
+    bg-surface p-5 sm:p-6 dark:border-slate-800">
+
+    <!-- Header -->
+    <div class="mb-6 flex items-center justify-between gap-3">
+
+        <div>
+            <h2 class="mb-1 text-lg font-semibold
+                text-slate-900 dark:text-white">
+                Monthly budget
+            </h2>
+
+            <p class="mb-0 text-sm text-slate-500
+                dark:text-slate-400">
+                Stay in control of your subscription spending.
+            </p>
+        </div>
+
+        <button type="button" onclick="document.getElementById('budget-modal').showModal()" class="inline-flex items-center gap-2 rounded-xl
+                bg-brand-600 px-4 py-2 text-sm font-semibold
+                text-white transition-colors hover:bg-brand-700">
+
+            <i data-lucide="pencil" class="h-4 w-4"></i>
+
+            {% if budget_summary %}
+            Edit budget
+            {% else %}
+            Set budget
+            {% endif %}
+
+        </button>
+
+    </div>
+
+    {% if budget_summary %}
+    <!-- Budget amount -->
+    <div class="mb-3 flex flex-wrap items-end
+        justify-between gap-2">
+
+        <div>
+            <p class="mb-1 text-sm text-slate-500
+                dark:text-slate-400">
+                Budget used
+            </p>
+
+            <span class="text-2xl font-bold
+                text-slate-900 dark:text-white">
+
+                {{ budget_summary.currency }}
+                {{ budget_summary.monthly_spending|floatformat:2 }}
+
+            </span>
+
+            <span class="text-sm text-slate-500
+                dark:text-slate-400">
+
+                / {{ budget_summary.amount|floatformat:2 }}
+
+            </span>
+        </div>
+
+        <span class="text-lg font-semibold
+            {% if budget_summary.is_over_budget %}
+                text-red-500
+            {% elif budget_summary.percentage_used >= 80 %}
+                text-amber-500
+            {% else %}
+                text-brand-600 dark:text-brand-400
+            {% endif %}">
+
+            {{ budget_summary.percentage_used|floatformat:1 }}%
+
+        </span>
+
+    </div>
+
+    <!-- Progress bar -->
+    <div class="h-3 w-full overflow-hidden rounded-full
+        bg-slate-100 dark:bg-slate-800" role="progressbar" aria-label="Monthly budget used" aria-valuemin="0"
+        aria-valuemax="100" aria-valuenow="{{ budget_summary.progress_width|floatformat:'2u' }}">
+
+        <div class="h-full rounded-full transition-all
+            duration-500
+            {% if budget_summary.is_over_budget %}
+                bg-red-500
+            {% elif budget_summary.percentage_used >= 80 %}
+                bg-amber-500
+            {% else %}
+                bg-brand-500
+            {% endif %}" style="width: {{ budget_summary.progress_width|floatformat:'2u' }}%;">
+        </div>
+
+    </div>
+
+    <!-- Budget details -->
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+        <div class="rounded-xl bg-slate-50 p-4
+            dark:bg-slate-800/50">
+
+            <p class="mb-2 text-sm text-slate-500
+                dark:text-slate-400">
+                Remaining budget
+            </p>
+
+            <p class="mb-0 text-xl font-semibold
+                {% if budget_summary.is_over_budget %}
+                    text-red-500
+                {% else %}
+                    text-emerald-600 dark:text-emerald-400
+                {% endif %}">
+
+                {{ budget_summary.currency }}
+                {{ budget_summary.remaining|floatformat:2 }}
+
+            </p>
+
+        </div>
+
+        <div class="rounded-xl bg-slate-50 p-4
+            dark:bg-slate-800/50">
+
+            <p class="mb-2 text-sm text-slate-500
+                dark:text-slate-400">
+                Budget status
+            </p>
+
+            {% if budget_summary.is_over_budget %}
+
+            <div class="flex items-center gap-2
+                font-semibold text-red-500">
+
+                <i data-lucide="circle-alert" class="h-5 w-5"></i>
+                Over budget
+
+            </div>
+
+            {% elif budget_summary.percentage_used >= 80 %}
+
+            <div class="flex items-center gap-2
+                font-semibold text-amber-500">
+
+                <i data-lucide="triangle-alert" class="h-5 w-5"></i>
+                Approaching limit
+
+            </div>
+
+            {% else %}
+
+            <div class="flex items-center gap-2
+                font-semibold text-emerald-600
+                dark:text-emerald-400">
+
+                <i data-lucide="circle-check" class="h-5 w-5"></i>
+                Within budget
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <!-- No budget configured -->
+    <div class="flex flex-col items-center justify-center
+        rounded-xl border border-dashed border-slate-200
+        px-4 py-8 text-center dark:border-slate-700">
+
+        <div class="mb-3 flex h-12 w-12 items-center
+            justify-center rounded-xl bg-brand-50
+            text-brand-500 dark:bg-brand-500/10">
+
+            <i data-lucide="wallet" class="h-6 w-6"></i>
+
+        </div>
+
+        <h3 class="mb-2 text-base font-semibold
+            text-slate-900 dark:text-white">
+            No monthly budget set
+        </h3>
+
+        <p class="mb-0 text-sm text-slate-500
+            dark:text-slate-400">
+            Set a monthly budget to monitor your spending.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
