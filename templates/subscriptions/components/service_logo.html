@@ -1,0 +1,23 @@
+{% load brand_tags %}
+
+{% brand_logo subscription.brand_domain as logo_url %}
+
+<div class="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+
+    <i
+        data-lucide="layers"
+        class="h-6 w-6 text-slate-500 dark:text-slate-400"
+    ></i>
+
+    {% if logo_url %}
+        <img
+            src="{{ logo_url }}"
+            alt="{{ subscription.service_name }}"
+            class="absolute inset-0 h-full w-full object-contain bg-surface"
+            loading="lazy"
+            onerror="this.hidden = true; this.style.display = 'none';"
+            data-brand-logo
+        >
+    {% endif %}
+
+</div>

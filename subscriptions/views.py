@@ -6,6 +6,9 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from datetime import date, timedelta
 from .models import Category, SubscriptionHistory, HistoryAction
+from django.http import JsonResponse
+from requests.exceptions import RequestException
+from .services.brandfetch import search_brands, get_brand_logo
 
 # Create your views here.
 
@@ -273,3 +276,38 @@ class RenewSubscriptionView(LoginRequiredMixin, View):
         )
 
         return redirect("subscription_list")
+
+class BrandSearchView(LoginRequiredMixin, View):
+
+    def get(self, request):
+        query = request.GET.get("q", "").strip()
+
+        if len(query) < 2:
+            return JsonResponse({"results": []})
+
+        if len(query) > 100:
+            return JsonResponse(
+                {"error": "Search query is too long."},
+                status=400,
+            )
+
+        try:
+            brands = search_brands(query)
+
+            results = [
+                {
+                    "name": brand.get("name"),
+                    "domain": brand.get("domain"),
+                    "logo": get_brand_logo(brand.get("domain")),
+                }
+                for brand in brands[:10]
+                if brand.get("name") and brand.get("domain")
+            ]
+
+            return JsonResponse({"results": results})
+
+        except RequestException:
+            return JsonResponse(
+                {"error": "Brand search is temporarily unavailable."},
+                status=503,
+            )

@@ -1,21 +1,24 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from .models import Subscription
+from django.core.validators import DomainNameValidator
 
 class SubscriptionForm(forms.ModelForm):
     class Meta:
         model = Subscription
-        fields = ['service_name',
-                  'category',
-                  'price', 
-                  'billing_cycle', 
-                  'currency',
-                  'start_date', 
-                  'renewal_date',
-                  'payment_method',
-                  'website',
-                  'notes'
-            ]
+        fields = [
+            "service_name",
+            "category",
+            "price",
+            "billing_cycle",
+            "currency",
+            "start_date",
+            "renewal_date",
+            "payment_method",
+            "website",
+            "brand_domain",
+            "notes",
+        ]
         widgets = {
             "service_name": forms.TextInput(
                 attrs={
@@ -76,6 +79,8 @@ class SubscriptionForm(forms.ModelForm):
                 }
             ),
 
+            "brand_domain": forms.HiddenInput(),
+
             "notes": forms.Textarea(
                 attrs={
                     "class": "form-control",
@@ -115,4 +120,16 @@ class SubscriptionForm(forms.ModelForm):
                 )
 
         return cleaned_data
+
+    def clean_brand_domain(self):
+        domain = self.cleaned_data.get("brand_domain", "")
+        domain = domain.strip().lower()
+
+        if not domain:
+            return ""
+
+        validator = DomainNameValidator(accept_idna=False)
+        validator(domain)
+
+        return domain
        

@@ -46,6 +46,7 @@ class Subscription(models.Model):
     renewal_date = models.DateField()
     payment_method = models.CharField(max_length=50, choices=PaymentMethod.choices, default=PaymentMethod.CREDIT_CARD)
     website = models.URLField(blank=True, null=True)
+    brand_domain = models.CharField(max_length=253,blank=True,default="",)
     notes = models.TextField(blank=True, null=True)
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='subscriptions')

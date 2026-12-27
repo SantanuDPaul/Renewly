@@ -1,0 +1,72 @@
+<div
+    id="service-search"
+    class="relative"
+    data-search-url="{% url 'brand_search' %}"
+>
+    {{ form.brand_domain }}
+
+    {% for error in form.brand_domain.errors %}
+        <p class="text-sm text-red-500">{{ error }}</p>
+    {% endfor %}
+    
+    <label
+        for="{{ form.service_name.id_for_label }}"
+        class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+    >
+        Service name
+    </label>
+
+    <div class="relative">
+        {{ form.service_name }}
+
+        <i
+            data-lucide="search"
+            class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"
+        ></i>
+    </div>
+
+    <!-- Search dropdown -->
+    <div
+        id="brand-search-dropdown"
+        class="absolute z-40 mt-2 hidden w-full overflow-hidden rounded-xl border border-slate-200 bg-surface shadow-lg dark:border-slate-700"
+    >
+        <!-- Loading state -->
+        <div
+            id="brand-search-loading"
+            class="hidden p-3 text-sm text-slate-500 dark:text-slate-400"
+        >
+            Searching services...
+        </div>
+
+        <!-- Search results -->
+        <div
+            id="brand-search-results"
+            class="max-h-64 overflow-y-auto"
+        ></div>
+
+        <!-- Error or empty state -->
+        <div
+            id="brand-search-message"
+            class="hidden p-3 text-sm text-slate-500 dark:text-slate-400"
+            role="status"
+        ></div>
+
+        <!-- Custom service option -->
+        <button
+            id="brand-search-custom"
+            type="button"
+            class="flex w-full cursor-pointer items-center gap-2 border-t border-slate-200 bg-transparent p-3 text-left text-sm font-medium text-brand-600 hover:bg-slate-100 dark:border-slate-700 dark:text-brand-400 dark:hover:bg-slate-800"
+        >
+            <i data-lucide="plus" class="h-4 w-4"></i>
+            <span id="brand-search-custom-label">
+                Use custom service
+            </span>
+        </button>
+    </div>
+
+    {% for error in form.service_name.errors %}
+        <p class="mt-1 text-sm text-red-500">
+            {{ error }}
+        </p>
+    {% endfor %}
+</div>

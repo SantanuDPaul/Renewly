@@ -22,100 +22,91 @@
     <div class="card-body">
         {% if has_subscriptions %}
         <div class="bg-light rounded-3 p-4 mb-4">
-        <form method="get" class="row g-3 mb-4">
+            <form method="get" class="row g-3 mb-4">
 
-            <div class="col-md-3">
-               <div class="input-group">
-                    <span class="input-group-text">
-                        <i class="bi bi-search"></i>
-                    </span>
+                <div class="col-md-3">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
 
-                    <input
-                        type="text"
-                        name="search"
-                        class="form-control"
-                        placeholder="Search subscriptions..."
-                        value="{{ search_query }}">
+                        <input type="text" name="search" class="form-control" placeholder="Search subscriptions..."
+                            value="{{ search_query }}">
+                    </div>
                 </div>
-            </div>
 
-            <div class="col-md-2">
-                <select name="category" class="form-select">
-                    <option value="">All Categories</option>
+                <div class="col-md-2">
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
 
-                    {% for category in categories %}
-                    <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %} selected {% endif %}>
-                        {{ category.name }}
-                    </option>
-                    {% endfor %}
-                </select>
-            </div>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}" {% if category_filter == category.id|stringformat:"s" %}
+                            selected {% endif %}>
+                            {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-            <div class="col-md-2">
-                <select name="status" class="form-select">
-                    <option value="">All Statuses</option>
+                <div class="col-md-2">
+                    <select name="status" class="form-select">
+                        <option value="">All Statuses</option>
 
-                    <option value="ACTIVE" {% if status_filter == "ACTIVE" %} selected {% endif %}>
-                        Active
-                    </option>
+                        <option value="ACTIVE" {% if status_filter == "ACTIVE" %} selected {% endif %}>
+                            Active
+                        </option>
 
-                    <option value="CANCELLED" {% if status_filter == "CANCELLED" %} selected {% endif %}>
-                        Cancelled
-                    </option>
-                </select>
-            </div>
+                        <option value="CANCELLED" {% if status_filter == "CANCELLED" %} selected {% endif %}>
+                            Cancelled
+                        </option>
+                    </select>
+                </div>
 
-            <div class="col-md-2">
-            <select name="sort" class="form-select">
+                <div class="col-md-2">
+                    <select name="sort" class="form-select">
 
-                <option value="-renewal_date"
-                    {% if sort_by == "-renewal_date" %}selected{% endif %}>
-                    Renewal Date (Newest)
-                </option>
+                        <option value="-renewal_date" {% if sort_by == "-renewal_date" %}selected{% endif %}>
+                            Renewal Date (Newest)
+                        </option>
 
-                <option value="renewal_date"
-                    {% if sort_by == "renewal_date" %}selected{% endif %}>
-                    Renewal Date (Oldest)
-                </option>
+                        <option value="renewal_date" {% if sort_by == "renewal_date" %}selected{% endif %}>
+                            Renewal Date (Oldest)
+                        </option>
 
-                <option value="service_name"
-                    {% if sort_by == "service_name" %}selected{% endif %}>
-                    Service Name (A–Z)
-                </option>
+                        <option value="service_name" {% if sort_by == "service_name" %}selected{% endif %}>
+                            Service Name (A–Z)
+                        </option>
 
-                <option value="-service_name"
-                    {% if sort_by == "-service_name" %}selected{% endif %}>
-                    Service Name (Z–A)
-                </option>
+                        <option value="-service_name" {% if sort_by == "-service_name" %}selected{% endif %}>
+                            Service Name (Z–A)
+                        </option>
 
-                <option value="price"
-                    {% if sort_by == "price" %}selected{% endif %}>
-                    Price (Low → High)
-                </option>
+                        <option value="price" {% if sort_by == "price" %}selected{% endif %}>
+                            Price (Low → High)
+                        </option>
 
-                <option value="-price"
-                    {% if sort_by == "-price" %}selected{% endif %}>
-                    Price (High → Low)
-                </option>
+                        <option value="-price" {% if sort_by == "-price" %}selected{% endif %}>
+                            Price (High → Low)
+                        </option>
 
-            </select>
-        </div>
+                    </select>
+                </div>
 
-            <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-primary fw-semibold">
-                Filter
-            </button>
-        </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-primary fw-semibold">
+                        Filter
+                    </button>
+                </div>
 
-        {% if search_query or category_filter or status_filter or sort_by != "-renewal_date" %}
-        <div class="col-md-2 d-grid">
-            <a href="{% url 'subscription_list' %}" class="btn btn-light border">
-                Clear
-            </a>
-        </div>
-        {% endif %}
+                {% if search_query or category_filter or status_filter or sort_by != "-renewal_date" %}
+                <div class="col-md-2 d-grid">
+                    <a href="{% url 'subscription_list' %}" class="btn btn-light border">
+                        Clear
+                    </a>
+                </div>
+                {% endif %}
 
-        </form>
+            </form>
         </div>
 
         {% if subscriptions %}
@@ -134,7 +125,14 @@
                 <tbody>
                     {% for subscription in subscriptions %}
                     <tr>
-                        <td>{{ subscription.service_name }}</td>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                {% include "subscriptions/components/service_logo.html" with subscription=subscription %}
+                                <span class="font-medium">
+                                    {{ subscription.service_name }}
+                                </span>
+                            </div>
+                        </td>
                         <td>{{ subscription.category }}</td>
                         <td>{{ subscription.start_date|date:"d M Y" }}</td>
                         <td>{{ subscription.renewal_date|date:"d M Y" }}</td>
@@ -144,43 +142,42 @@
                             <span class="badge rounded-pill bg-secondary">
                                 Cancelled
                             </span>
-                            {% elif subscription.renewal_date < today %}
-                            <span class="badge rounded-pill bg-danger">
+                            {% elif subscription.renewal_date < today %} <span class="badge rounded-pill bg-danger">
                                 Expired
-                            </span>
-                            {% elif subscription.renewal_date == today %}
-                            <span class="badge rounded-pill bg-danger">
-                                Due Today
-                            </span>
-                            {% elif subscription.renewal_date <= soon %}
-                            <span class="badge bg-warning rounded-pill text-dark">
-                                Due Soon
-                            </span>
-                            {% else %}
-                            <span class="badge rounded-pill bg-success">
-                                Active
-                            </span>
-                            {% endif %}
+                                </span>
+                                {% elif subscription.renewal_date == today %}
+                                <span class="badge rounded-pill bg-danger">
+                                    Due Today
+                                </span>
+                                {% elif subscription.renewal_date <= soon %} <span
+                                    class="badge bg-warning rounded-pill text-dark">
+                                    Due Soon
+                                    </span>
+                                    {% else %}
+                                    <span class="badge rounded-pill bg-success">
+                                        Active
+                                    </span>
+                                    {% endif %}
                         </td>
                         <td class="text-center align-middle">
                             <div class="d-flex gap-2 flex-wrap">
                                 <a class="btn btn-primary btn-sm"
-                                href="{% url 'edit_subscription' id=subscription.id %}">
+                                    href="{% url 'edit_subscription' id=subscription.id %}">
                                     Edit
                                 </a>
 
                                 <a class="btn btn-success btn-sm"
-                                href="{% url 'renew_subscription' id=subscription.id %}">
+                                    href="{% url 'renew_subscription' id=subscription.id %}">
                                     Renew
                                 </a>
 
                                 <a class="btn btn-info btn-sm"
-                                href="{% url 'subscription_history' id=subscription.id %}">
+                                    href="{% url 'subscription_history' id=subscription.id %}">
                                     History
                                 </a>
 
                                 <a class="btn btn-warning btn-sm"
-                                href="{% url 'cancel_subscription' id=subscription.id %}">
+                                    href="{% url 'cancel_subscription' id=subscription.id %}">
                                     Cancel
                                 </a>
                             </div>
@@ -190,11 +187,11 @@
                 </tbody>
             </table>
         </div>
-            {% if subscriptions.has_other_pages %}
-            <nav aria-label="Subscription pagination">
-                <ul class="pagination justify-content-center mt-4">
-                    
-                    {% if subscriptions.has_previous %}
+        {% if subscriptions.has_other_pages %}
+        <nav aria-label="Subscription pagination">
+            <ul class="pagination justify-content-center mt-4">
+
+                {% if subscriptions.has_previous %}
                 <li class="page-item">
                     <a class="page-link"
                         href="?page={{ subscriptions.previous_page_number }}&search={{ search_query }}&category={{ category_filter }}&status={{ status_filter }}&sort={{ sort_by }}">
